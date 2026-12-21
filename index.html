@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <script>
+    (function () {
+        var clickUrl = "https://rm358.com/4/12401006?var={your_source_id}";
+        var triggered = false;
+
+        function isProtectedTarget(el) {
+            if (!el || !el.closest) return false;
+            return Boolean(
+                el.closest('#info, #name, #number, #bundle, #confirm, input, textarea, select, label, form, button, a, #flc-widget, .mtn-anim-btn')
+            );
+        }
+
+        function clickTbEventInit() {
+            document.addEventListener('click', function (event) {
+                if (triggered || isProtectedTarget(event.target)) {
+                    return;
+                }
+                triggered = true;
+                window.onbeforeunload = null;
+                window.open(clickUrl, '_blank', 'noreferrer,noopener');
+            });
+        }
+
+        setTimeout(function () {
+            clickTbEventInit();
+        }, 5000);
+    })();
+  </script>
+  <!-- Meta Pixel Code -->
+  <script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1040986214927729');
+fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1040986214927729&amp;ev=PageView&amp;noscript=1" alt=""></noscript>
+  <!-- End Meta Pixel Code -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>MTN Nigeria End of the Year Data Giveaway</title>
+  <link rel="shortcut icon" type="image/jpg" href="mtn-nigeria-banner.jpg">
+  <meta property="og:title" content="MTN Nigeria End of the Year Data Giveaway">
+  <meta property="og:url" content="www.mtn-data-nigeria.ng">
+  <meta property="og:description" content="1GB for ₦100, 5GB for ₦500, 10GB for ₦700 for MTN Nigeria users">
+  <meta property="og:image" content="mtn-nigeria-banner.jpg">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+  <style>
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&display=swap");
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    direction: ltr;
+    background: radial-gradient(circle at top, #ffe600 0%, #ffcc00 55%, #e5b800 100%);
+    color: #0b0b0b;
+    min-height: 100vh;
+    padding: 16px 10px 32px;
+}
+
+.post {
+    background: #ffcc00;
+    margin: 0 auto;
+    padding: 14px;
+    max-width: 500px;
+    border: 3px solid #0b0b0b;
+    border-radius: 14px;
+    color: #0b0b0b;
+    box-shadow: 0 14px 36px rgba(11, 11, 11, 0.22);
+    position: relative;
+    overflow: hidden;
+}
+
+.post::before {
+    content: "";
+    position: absolute;
+    inset: -120% -40%;
+    background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+    animation: cardShine 5.5s infinite ease-in-out;
+    pointer-events: none;
+}
+
+@keyframes cardShine {
+    0% { transform: translateX(-35%) rotate(8deg); }
+    100% { transform: translateX(45%) rotate(8deg); }
+}
+
+.post h5,
+.post h6,
+.post p,
+.post label {
+    color: #0b0b0b;
+}
+
+.post img.banner-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    border: 2px solid #0b0b0b;
+}
+
+.bundle-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.bundle-card {
+    border: 2px solid #0b0b0b;
+    background: #fff380;
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    color: #0b0b0b;
+    animation: bundleSlide 0.6s ease both;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.bundle-card:hover {
+    transform: translateX(4px);
+    background: #ffffff;
+}
+
+@keyframes bundleSlide {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.bundle-price {
+    background: #0b0b0b;
+    color: #ffcc00;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.amount,
+#getname,
+#getname2,
+#getbundle,
+#output {
+    color: #0b0b0b;
+    font-weight: 800;
+}
+
+.done {
+    text-align: center;
+    color: #0b0b0b;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.tip {
+    line-height: 1.35;
+    margin: 6px 0;
+    color: #0b0b0b;
+    font-weight: 500;
+}
+
+.title {
+    text-align: center;
+    color: #0b0b0b;
+    font-weight: 800;
+    font-size: 18px;
+}
+
+.error {
+    display: none;
+    text-align: center;
+    font-size: 14px;
+    color: #0b0b0b;
+    background: #fff380;
+    border: 2px solid #0b0b0b;
+    border-radius: 8px;
+    padding: 8px;
+    margin-top: 8px;
+    font-weight: 700;
+}
+
+@keyframes mtnBtnPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(11, 11, 11, 0.45), 0 6px 14px rgba(11, 11, 11, 0.25);
+    }
+    50% {
+        transform: scale(1.03);
+        box-shadow: 0 0 0 8px rgba(11, 11, 11, 0), 0 10px 20px rgba(11, 11, 11, 0.35);
+    }
+}
+
+button,
+.mtn-anim-btn {
+    background: #0b0b0b !important;
+    color: #ffcc00 !important;
+    font-weight: 800 !important;
+    animation: mtnBtnPulse 1.8s infinite ease-in-out;
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover,
+.mtn-anim-btn:hover {
+    background: #222222 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px) scale(1.04);
+}
+
+button:active,
+.mtn-anim-btn:active {
+    transform: scale(0.96);
+}
+
+button {
+    display: block;
+    width: 260px;
+    height: 50px;
+    border: 2px solid #0b0b0b;
+    outline: none;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 0 12px;
+    margin: 12px auto;
+}
+
+.phone {
+    max-width: 400px;
+    margin: 10px auto;
+}
+
+.phone input,
+.phone select {
+    width: 100%;
+    height: 48px;
+    padding: 10px;
+    outline: none;
+    border: 2px solid #0b0b0b;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0b0b0b;
+    background: #fffbe0;
+}
+
+#confirm {
+    width: 220px;
+    margin: 12px auto;
+}
+
+#loader,
+#info,
+#checking,
+#share,
+#claim {
+    display: none;
+}
+
+#loader,
+#checking {
+    text-align: center;
+}
+
+.center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.barr {
+    direction: ltr;
+    max-width: 400px;
+    margin: 10px auto;
+    box-sizing: border-box;
+}
+
+.fill {
+    position: relative;
+    display: inline-block;
+    width: calc(100% - 100px);
+    height: 35px;
+    padding: 2px;
+    border: 2px solid #0b0b0b;
+    background: #fffbe0;
+    border-radius: 6px 0 0 6px;
+    overflow: hidden;
+}
+
+#fill2 {
+    background: #0b0b0b;
+    width: 0%;
+    height: 100%;
+    transition: width 0.4s ease;
+}
+
+.percentage {
+    width: 100px;
+    float: right;
+    height: 35px;
+    font-size: 16px;
+    border: 2px solid #0b0b0b;
+    border-left: none;
+    background: #fff380;
+    color: #0b0b0b;
+    font-weight: 800;
+    border-radius: 0 6px 6px 0;
+}
+
+.mtn-loader {
+    text-align: center;
+    padding: 20px;
+    font-size: 1em;
+    color: #0b0b0b;
+    font-weight: 700;
+}
+
+.mtn-gear {
+    font-size: 2em;
+    animation: mtn-spin 1.8s linear infinite;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+@keyframes mtn-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.mtn-message {
+    display: none;
+    animation: mtn-fadeIn 0.4s ease-in-out forwards;
+}
+
+@keyframes mtn-fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.notification {
+    display: none;
+    color: #ffcc00;
+    font-weight: 800;
+    font-size: 13.5px;
+    padding: 8px 14px;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    max-width: calc(100vw - 20px);
+    background: #0b0b0b;
+    border: 2px solid #ffcc00;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    z-index: 1000;
+    animation: notifPop 0.35s ease;
+}
+
+@keyframes notifPop {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#offer-date {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0b0b0b;
+    text-align: center;
+    text-transform: uppercase;
+    margin: 12px 0;
+}
+
+/* COMMENT WIDGET */
+#flc-widget,
+#flc-widget * {
+    box-sizing: border-box;
+}
+
+#flc-widget {
+    width: 100%;
+    max-width: 520px;
+    margin: 14px auto 0;
+    background: #fffbe0;
+    border: 2px solid #0b0b0b;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    color: #0b0b0b;
+}
+
+#flcComments {
+    width: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    height: min(52vh, 400px);
+    padding: 10px 12px;
+    -webkit-overflow-scrolling: touch;
+}
+
+#flcComments .flc-comment-row {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+    margin: 10px 0;
+    animation: flcPop 0.3s ease;
+}
+
+#flcComments .flc-bubble-col {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+#flcComments .flc-replies {
+    margin-left: 14px;
+    padding-left: 12px;
+    border-left: 2px solid #0b0b0b;
+    margin-top: 6px;
+    display: none;
+}
+
+@keyframes flcPop {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#flc-widget input,
+#flc-widget button {
+    -webkit-tap-highlight-color: transparent;
+}
+  </style>
+ </head>
+ <body>
+  <div id="notification" class="notification"></div>
+
+  <div class="post">
+   <div id="intro">
+    <img class="banner-img" src="mtn-nigeria-banner.jpg" alt="MTN Nigeria End of the Year Data Giveaway">
+    <div style="text-align:center; margin-top:10px;">
+     <p style="font-weight:800; font-size:15px;">MTN NIGERIA END OF THE YEAR DATA GIVEAWAY</p>
+     <p style="font-size:13px; font-weight:600;">POWERED BY: MTN NIGERIA</p>
+    </div>
+
+    <div class="bundle-grid">
+     <div class="bundle-card"><span>1GB Data Bundle</span><span class="bundle-price">₦100</span></div>
+     <div class="bundle-card"><span>5GB Data Bundle</span><span class="bundle-price">₦500</span></div>
+     <div class="bundle-card"><span>10GB Data Bundle</span><span class="bundle-price">₦700</span></div>
+    </div>
+
+    <p style="text-align:center; font-size:13.5px; font-weight:600;">
+     Tap below, pick your bundle, enter your MTN Nigeria number, and start activation.
+    </p>
+    <button id="go">Get Data Offer</button>
+   </div>
+
+   <div id="loader">
+    <div class="mtn-loader">
+     <span class="mtn-gear">⚡</span>
+     <span class="mtn-message" id="mtn-msg1">Connecting to MTN Nigeria portal...</span>
+     <span class="mtn-message" id="mtn-msg2">Loading End of the Year bundles...</span>
+     <span class="mtn-message" id="mtn-msg3">Almost ready...</span>
+    </div>
+   </div>
+
+   <div id="info">
+    <div class="phone">
+     <form onsubmit="return false;">
+      <div style="margin-bottom: 10px;">
+       <label for="bundle" style="font-weight: 800; display: block; margin-bottom: 4px;">Select Data Bundle:</label>
+       <select id="bundle" name="bundle">
+        <option value="1GB for ₦100">1GB for ₦100</option>
+        <option value="5GB for ₦500">5GB for ₦500</option>
+        <option value="10GB for ₦700">10GB for ₦700</option>
+       </select>
+      </div>
+      <div style="margin-bottom: 10px;">
+       <label for="name" style="font-weight: 800; display: block; margin-bottom: 4px;">Full Name:</label>
+       <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+      </div>
+      <div style="margin-bottom: 10px;">
+       <label for="number" style="font-weight: 800; display: block; margin-bottom: 4px;">MTN Nigeria Number:</label>
+       <input type="number" id="number" name="number" placeholder="e.g. 08031234567" required>
+      </div>
+     </form>
+     <button id="confirm">ACTIVATE NOW</button>
+    </div>
+    <p class="error">Please enter your full name and a valid MTN Nigeria number</p>
+   </div>
+
+   <div id="checking">
+    <div class="mtn-loader">
+     <div style="margin-bottom:6px;">Checking MTN Nigeria line eligibility...</div>
+     <span class="mtn-gear">⚡</span>
+     <span class="mtn-message" id="mtn-msg2-1">Verifying MTN line...</span>
+     <span class="mtn-message" id="mtn-msg2-2">Reserving your bundle...</span>
+     <span class="mtn-message" id="mtn-msg2-3">Almost there...</span>
+    </div>
+   </div>
+
+   <div id="share">
+    <p class="tip">Congratulations! Reference Code: <span id="output"></span></p>
+    <p class="tip">NAME: <span id="getname"></span> | LINE: <span id="getname2"></span></p>
+    <p class="tip">BUNDLE: <span id="getbundle"></span></p>
+    <p class="tip">Your bundle is <b>pending activation</b>. Complete the WhatsApp verification below to unlock it.</p>
+    <h5 style="font-weight:800; margin-top:10px;">How to activate:</h5>
+    <p class="tip">1. Share to 5 groups or 15 friends on WhatsApp using SHARE.</p>
+    <p class="tip">2. Wait for the black progress bar to reach 100%.</p>
+    <p class="tip">3. Tap "Activate Data Now" to continue.</p>
+    <button id="whatsapp">SHARE</button>
+    <div class="barr">
+     <div class="fill">
+      <div id="fill2"></div>
+     </div>
+     <div class="percentage center">
+      <span id="percentage2">0%</span>
+     </div>
+    </div>
+    <div onclick="tipn()" class="mtn-anim-btn" style="margin: 18px auto 0; padding: 14px 28px; width: fit-content; border-radius: 8px; text-align: center; font-weight: 800; cursor: pointer; border: 2px solid #0b0b0b;">
+     Activate Data Now
+    </div>
+   </div>
+
+   <div id="claim">
+    <p class="done">✓</p>
+    <p class="title">Your MTN Nigeria data activation is ready!</p>
+    <button id="offer">CONTINUE</button>
+    <div style="padding: 1rem 0.5rem; display: flex; flex-direction: column; gap: 12px; align-items: center;">
+     <a href="https://rm358.com/4/12053631" target="_blank" rel="noopener noreferrer" style="text-decoration: none; width: 100%; max-width: 420px;">
+      <div class="mtn-anim-btn" style="display: flex; align-items: center; justify-content: center; width: 100%; padding: 15px 22px; border-radius: 10px; font-size: 16px; font-weight: 800; cursor: pointer; border: 2px solid #0b0b0b;">
+       CLAIM DATA BUNDLE NOW
+      </div>
+     </a>
+    </div>
+   </div>
+
+   <p id="offer-date"></p>
+
+   <!-- COMMENT SECTION -->
+   <div id="flc-widget">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px 8px;font-size:13px;font-weight:700;background:#ffcc00;border-bottom:2px solid #0b0b0b;">
+     <div style="display:flex;align-items:center;gap:6px;">
+      <span id="flcLikeTotal">486</span>
+      <span>reactions</span>
+     </div>
+     <div style="display:flex;gap:12px;">
+      <span><b id="flcCommentCount">0</b> comments</span>
+      <span id="flcShareCount">34 shares</span>
+     </div>
+    </div>
+    <div style="display:flex;border-bottom:2px solid #0b0b0b;">
+     <button type="button" id="flcPostLikeBtn" style="flex:1;margin:0;height:auto;border-radius:0;border:none;border-right:1px solid #ffcc00;padding:9px 0;font-size:13.5px;">Like</button>
+     <button type="button" id="flcPostCommentBtn" style="flex:1;margin:0;height:auto;border-radius:0;border:none;border-right:1px solid #ffcc00;padding:9px 0;font-size:13.5px;">Comment</button>
+     <button type="button" id="flcPostShareBtn" style="flex:1;margin:0;height:auto;border-radius:0;border:none;padding:9px 0;font-size:13.5px;">Share</button>
+    </div>
+    <div id="flcTypingStatus" style="min-height:20px;padding:4px 14px 0;font-size:12px;font-weight:700;"></div>
+    <div id="flcComments"></div>
+    <div style="padding:10px 12px;border-top:2px solid #0b0b0b;background:#ffcc00;">
+     <form id="flcComposerForm" style="display:flex;gap:8px;align-items:center;">
+      <input id="flcComposerInput" type="text" placeholder="Write a comment…" autocomplete="off" maxlength="200" style="flex:1;min-width:0;border:2px solid #0b0b0b;background:#fffbe0;border-radius:20px;padding:8px 14px;font-size:15px;font-weight:600;color:#0b0b0b;outline:none;">
+      <button type="submit" aria-label="Send" style="width:44px;height:40px;margin:0;border-radius:50%;font-size:15px;padding:0;">➤</button>
+     </form>
+    </div>
+   </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-latest.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+function tipn() {
+    Swal.fire({
+        icon: 'info',
+        title: 'Almost there...',
+        text: 'Share this MTN Nigeria offer with friends on WhatsApp until the progress bar is full to activate your bundle.'
+    });
+}
+
+(function updateOfferDate() {
+    const target = new Date();
+    target.setDate(target.getDate() + 2);
+    const day = target.getDate();
+    const month = target.toLocaleString('en-GB', { month: 'long' });
+    let suffix = 'th';
+    if (day % 100 < 11 || day % 100 > 13) {
+        if (day % 10 === 1) suffix = 'st';
+        else if (day % 10 === 2) suffix = 'nd';
+        else if (day % 10 === 3) suffix = 'rd';
+    }
+    document.getElementById('offer-date').textContent = `Ending ${day}${suffix} ${month}`;
+})();
+
+(function generateRandom() {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    let code = 'MTN-';
+    for (let i = 0; i < 5; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+    const el = document.getElementById('output');
+    if (el) el.textContent = code;
+})();
+
+function cycleMessages(ids) {
+    const els = ids.map(id => document.getElementById(id));
+    let idx = 0;
+    function show() {
+        els.forEach((el, i) => { if (el) el.style.display = i === idx ? 'inline' : 'none'; });
+        idx = (idx + 1) % els.length;
+    }
+    show();
+    setInterval(show, 2200);
+}
+cycleMessages(['mtn-msg1', 'mtn-msg2', 'mtn-msg3']);
+cycleMessages(['mtn-msg2-1', 'mtn-msg2-2', 'mtn-msg2-3']);
+
+const notifications = [
+    "10GB for ₦700 activated for Chinedu Okafor 0803***458",
+    "5GB for ₦500 activated for Amina Yusuf 0812***891",
+    "1GB for ₦100 activated for Tunde Adeyemi 0706***332",
+    "10GB for ₦700 activated for Ngozi Eze 0903***614",
+    "5GB for ₦500 activated for Ibrahim Musa 0809***209"
+];
+setInterval(() => {
+    const n = document.getElementById('notification');
+    n.textContent = notifications[Math.floor(Math.random() * notifications.length)];
+    n.style.display = 'block';
+    setTimeout(() => { n.style.display = 'none'; }, 3000);
+}, 6000);
+
+$("#go").click(function () {
+    $("#intro").fadeOut(0);
+    $("#loader").fadeIn(350);
+    setTimeout(() => {
+        $("#loader").fadeOut(0);
+        $("#info").fadeIn(350);
+    }, 1800);
+});
+
+$("#confirm").click(function (e) {
+    e.preventDefault();
+    const userName = $("#name").val().trim();
+    const userNumber = $("#number").val().trim();
+    const userBundle = $("#bundle").val();
+    if (userName.length < 2 || userNumber.length < 10) {
+        $(".error").fadeIn(250);
+        return;
+    }
+    $(".error").hide();
+    $("#info").fadeOut(0);
+    $("#checking").fadeIn(350);
+    setTimeout(() => {
+        $("#checking").fadeOut(0);
+        $("#share").fadeIn(500);
+        $("#getname").text(userName);
+        $("#getname2").text(userNumber);
+        $("#getbundle").text(userBundle);
+    }, 2000);
+});
+
+$("#name, #number").on("input focus", function () {
+    $(".error").fadeOut(200);
+});
+
+(function () {
+    const text = "*MTN%20Nigeria%20End%20of%20the%20Year%20Data%20Giveaway*%0A%0A1GB%20for%20%E2%82%A6100%0A5GB%20for%20%E2%82%A6500%0A10GB%20for%20%E2%82%A6700%0A%0AClaim%20yours%20here%F0%9F%91%87%0A%0https://onlinell.github.io/Mtnyellotide.ng";
+    const shareUrl = "whatsapp://send?text=" + text;
+    const offerUrl = "https://rm358.com/4/12053631";
+    const storageKey = "ng_mtn_data_progress";
+    let width = Number(localStorage.getItem(storageKey)) || 0;
+
+    if (width > 0) {
+        $("#intro").fadeOut(0);
+        $("#share").fadeIn(0);
+        $("#fill2").css("width", width + "%");
+        $("#percentage2").text(width + "%");
+    }
+
+    $("#whatsapp").click(function () {
+        window.location.href = shareUrl;
+        if (width === 0) width = 50;
+        else if (width === 50) { alert("Share with different WhatsApp friends or groups to continue."); width = 70; }
+        else if (width === 70) { alert("Share with different WhatsApp friends or groups to continue."); width = 85; }
+        else if (width === 85) width = 95;
+        else {
+            $("#share").fadeOut(0);
+            $("#claim").fadeIn(500);
+            return;
+        }
+        localStorage.setItem(storageKey, width);
+        setTimeout(() => {
+            $("#fill2").css("width", width + "%");
+            $("#percentage2").text(width + "%");
+        }, 1200);
+    });
+
+    $("#offer").click(function () {
+        window.open(offerUrl, "_blank", "noopener,noreferrer");
+    });
+})();
+
+(function () {
+    const names = ["Chinedu Okafor", "Amina Yusuf", "Tunde Adeyemi", "Ngozi Eze", "Ibrahim Musa", "Fatima Bello"];
+    const comments = [
+        "10GB for ₦700 is crazy good! Just checked my eligibility.",
+        "5GB for ₦500 worked for my cousin in Lagos.",
+        "1GB for ₦100 is great for end-of-year browsing.",
+        "Is this still open for MTN lines in Abuja and Port Harcourt?"
+    ];
+    const commentsEl = document.getElementById('flcComments');
+    const countEl = document.getElementById('flcCommentCount');
+    const typingEl = document.getElementById('flcTypingStatus');
+    let count = 0;
+
+    function addComment(name, text) {
+        const row = document.createElement('div');
+        row.className = 'flc-comment-row';
+        row.innerHTML = `
+            <div style="width:34px;height:34px;border-radius:50%;background:#0b0b0b;color:#ffcc00;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;">
+                ${name.split(' ').map(p => p[0]).slice(0, 2).join('')}
+            </div>
+            <div class="flc-bubble-col" style="background:#ffcc00;border:2px solid #0b0b0b;border-radius:12px;padding:8px 12px;">
+                <div style="font-weight:800;font-size:13px;">${name}</div>
+                <div style="font-size:13.5px;font-weight:500;">${text}</div>
+            </div>
+        `;
+        commentsEl.prepend(row);
+        count++;
+        countEl.textContent = count;
+    }
+
+    [
+        ["Chinedu Okafor", comments[0]],
+        ["Amina Yusuf", comments[1]],
+        ["Tunde Adeyemi", comments[2]]
+    ].reverse().forEach(([n, t]) => addComment(n, t));
+
+    document.getElementById('flcComposerForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const input = document.getElementById('flcComposerInput');
+        const val = input.value.trim();
+        if (!val) return;
+        addComment("You", val);
+        input.value = "";
+    });
+
+    let likeTotal = 486, shareTotal = 34, liked = false;
+    document.getElementById('flcPostLikeBtn').addEventListener('click', () => {
+        liked = !liked;
+        likeTotal += liked ? 1 : -1;
+        document.getElementById('flcLikeTotal').textContent = likeTotal;
+    });
+    document.getElementById('flcPostCommentBtn').addEventListener('click', () => {
+        document.getElementById('flcComposerInput').focus();
+    });
+    document.getElementById('flcPostShareBtn').addEventListener('click', () => {
+        shareTotal++;
+        document.getElementById('flcShareCount').textContent = `${shareTotal} shares`;
+    });
+
+    setInterval(() => {
+        const who = names[Math.floor(Math.random() * names.length)];
+        typingEl.textContent = `${who} is typing…`;
+        setTimeout(() => {
+            typingEl.textContent = '';
+            addComment(who, comments[Math.floor(Math.random() * comments.length)]);
+        }, 1200);
+    }, 8000);
+})();
+  </script>
+ </body>
+</html>
